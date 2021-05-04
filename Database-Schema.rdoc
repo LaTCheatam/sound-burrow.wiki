@@ -1,0 +1,43 @@
+CREATE TABLE "users" (
+  "id" SERIAL PRIMARY KEY,
+  "full_name" varchar,
+  "user_name" varchar,
+  "email" varchar,
+  "created_at" timestamp,
+  "updated_at" timestamp
+);
+
+CREATE TABLE "webs" (
+  "id" SERIAL PRIMARY KEY,
+  "web_name" varchar,
+  "created_at" timestamp,
+  "updated_at" timestamp
+);
+
+CREATE TABLE "playlists" (
+  "id" SERIAL PRIMARY KEY,
+  "playlist_title" varchar,
+  "playlist_description" varchar,
+  "created_at" timestamp,
+  "updated_at" timestamp
+);
+
+CREATE TABLE "music" (
+  "id" SERIAL PRIMARY KEY,
+  "artist" varchar,
+  "song_title" varchar,
+  "song_mood" varchar,
+  "song_similarity" varchar,
+  "song_genre" varchar,
+  "song_era" varchar
+);
+
+ALTER TABLE "webs" ADD FOREIGN KEY ("id") REFERENCES "users" ("id");
+
+ALTER TABLE "playlists" ADD FOREIGN KEY ("id") REFERENCES "users" ("id");
+
+ALTER TABLE "music" ADD FOREIGN KEY ("id") REFERENCES "webs" ("id");
+
+ALTER TABLE "music" ADD FOREIGN KEY ("id") REFERENCES "playlists" ("id");
+
+![](https://drive.google.com/file/d/1QTowIAnPT8YjA6dpY4ac8KGoUqpru2nk/view?usp=sharing)
