@@ -7,12 +7,24 @@
 * Redirection to splash screen explaining what Sound Burrow is and encouraging login or signup.
 * Redirection to profile page which displays Libray of music webs created, playlists created, Home (music splash page), Create Web (search) and Profile.
 
-## Webs 
+## Create Webs 
 * List of webs created
 * Create new web
 * Edit webs
 
-## Playlist 
+## Create Playlist 
 * List of playlists create
 * Create new playlists
 * Edit playlists
+
+## Music Player
+* Plays songs 
+* Plays playlist
+
+## Library
+* List of webs
+* List of playlist
+
+## User Profile
+* include modal to view and edit profile
+* Bonus: History of user activity
