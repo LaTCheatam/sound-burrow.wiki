@@ -1,20 +1,20 @@
 ## Logged out - Landing/Splash
-* /splash
+* '/' or '/splash' (I know this is 
 
 ## Signup
-* /signup
+* '/signup'
 
 ## Login
-* /login
+* '/login'
 
 ## Logged in - Profile/Home
-* /user/:id
+* '/user/:id'
 
 ## Create Web
-* /user/:id/web/create
+* '/user/:id/web/create'
 
 ## Web - single
-* /user/:id/web/:id
+* '/user/:id/web/:id'
 
 ## Create Playlist
 * /user/:id/playlist/create
