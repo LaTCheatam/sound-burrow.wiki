@@ -9,7 +9,7 @@
 
 ## Create Webs 
 * List of webs created
-* Create new web
+* Create new web by searching artist then choosing to connect to other artists based of genre, mood, era, or similarity
 * Edit webs
 
 ## Create Playlist 
