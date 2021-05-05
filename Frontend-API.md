@@ -20,8 +20,8 @@
 * 'api/users/${userId}/webs/${webId}/update' method: "PATCH"  -- update a web
 
 ## Playlist Routes
-* playlists_routes.route('/playlist/create', methods=['POST']) -- create web - on successful save redirect to playlists_routes.route('/playlist/<int:id>', methods=['GET'])
-* playlists_routes.route('/playlist/<int:id>', methods=['GET']) -- display single playlists page
-* playlists_routes.route('/users/<int:id>/playlists', methods=['GET']) -- get all of a users playlists listed on page. 
-* playlists_routes.route('/playlists/<int:id>/delete', methods=['DELETE']) -- delete a playlist
-* playlists_routes.route('/playlists/<int:id>/update', methods=['PUT'])  -- update a playlists if successful redirect to playlists_routes.route('/playlist/<int:id>', methods=['GET'])
+* '/api/users/${userId}/playlists/${playlistId}/create' method: "POST"  -- create web - on successful save redirect to '/api/users/${userId}/playlists/${playlistId}', method: "GET"
+* '/api/users/${userId}/playlists/${playlistId}', method: "GET" -- display single playlists page
+* '/api/users/${userId}/playlists', method: "GET" -- get all of a users playlists listed on page. 
+* '/api/users/${userId}/playlists/${playlistId}/delete', method: "DELETE" -- delete a playlist
+* '/api/users/${userId}/playlists/${playlistId}/update', method: "PATCH  -- update a playlists if successful redirect to '/api/users/${userId}/playlists/${playlistId}', method: "GET"
