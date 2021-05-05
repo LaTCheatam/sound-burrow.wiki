@@ -46,10 +46,6 @@ Table "music_webs" {
   "music_id" int 
 }
 
-
-// Creating references
-// You can also define relaionship separately
-// > many-to-one; < one-to-many; - one-to-one
 Ref:"users"."id" < "webs"."users_id"
 Ref:"users"."id" < "playlists"."users_id"
 Ref:"webs"."music_id" < "music"."id"
@@ -60,6 +56,4 @@ Ref:"webs"."id" < "music_webs"."web_id"
 Ref:"music"."id" < "music_webs"."music_id"
 
 
-
-
-![](https://drive.google.com/file/d/1QTowIAnPT8YjA6dpY4ac8KGoUqpru2nk/view?usp=sharing)
+!https://github.com/LaTCheatam/sound-burrow/blob/main/images/Sound%20Burrow%20(2).png(Sound Burrow Database Schema)!
