@@ -1,43 +1,65 @@
-CREATE TABLE "users" (
-  "id" SERIAL PRIMARY KEY,
-  "full_name" varchar,
-  "user_name" varchar,
-  "email" varchar,
-  "created_at" timestamp,
-  "updated_at" timestamp
-);
+Table "users" {
+  "id" int [pk, increment]
+  "full_name" varchar
+  "user_name" varchar
+  "email" varchar
+  "created_at" timestamp
+}
 
-CREATE TABLE "webs" (
-  "id" SERIAL PRIMARY KEY,
-  "web_name" varchar,
-  "created_at" timestamp,
+Table "webs" {
+  "id" int [pk, increment]
+  "web_name" varchar
+  "users_id" int 
+  "music_id" int 
+  "created_at" timestamp
   "updated_at" timestamp
-);
+}
 
-CREATE TABLE "playlists" (
-  "id" SERIAL PRIMARY KEY,
-  "playlist_title" varchar,
-  "playlist_description" varchar,
-  "created_at" timestamp,
+Table "playlists" {
+  "id" int [pk, increment]
+  "users_id" int
+  "playlist_title" varchar
+  "playlist_description" varchar
+  "created_at" timestamp
   "updated_at" timestamp
-);
+}
 
-CREATE TABLE "music" (
-  "id" SERIAL PRIMARY KEY,
-  "artist" varchar,
-  "song_title" varchar,
-  "song_mood" varchar,
-  "song_similarity" varchar,
-  "song_genre" varchar,
+Table "music" {
+  "id" int [pk, increment]
+  "artist" varchar
+  "song_title" varchar
+  "song_mood" varchar
+  "song_similarity" varchar
+  "song_genre" varchar
   "song_era" varchar
-);
+}
 
-ALTER TABLE "webs" ADD FOREIGN KEY ("id") REFERENCES "users" ("id");
+Table "music_playlists" {
+    "id" int [pk, increment]
+    "playlist_id" int
+    "music_id" int
+}
 
-ALTER TABLE "playlists" ADD FOREIGN KEY ("id") REFERENCES "users" ("id");
+Table "music_webs" {
+  "id" int [pk, increment]
+  "web_id" int
+  "music_id" int 
+}
 
-ALTER TABLE "music" ADD FOREIGN KEY ("id") REFERENCES "webs" ("id");
 
-ALTER TABLE "music" ADD FOREIGN KEY ("id") REFERENCES "playlists" ("id");
+// Creating references
+// You can also define relaionship separately
+// > many-to-one; < one-to-many; - one-to-one
+Ref:"users"."id" < "webs"."users_id"
+Ref:"users"."id" < "playlists"."users_id"
+Ref:"webs"."music_id" < "music"."id"
+Ref:"playlists"."id" < "music"."id" 
+Ref:"playlists"."id" < "music_playlists"."playlist_id" 
+Ref:"music"."id" < "music_playlists"."music_id"
+Ref:"webs"."id" < "music_webs"."web_id" 
+Ref:"music"."id" < "music_webs"."music_id"
+
+
+
 
 ![](https://drive.google.com/file/d/1QTowIAnPT8YjA6dpY4ac8KGoUqpru2nk/view?usp=sharing)
