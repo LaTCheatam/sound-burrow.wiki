@@ -17,8 +17,13 @@ Table "webs" {
 Table "playlists" {
   "id" int [pk, increment] 
   "users_id" int [not null, ref: > users.id]
-  "playlist_title" varchar [not null]
-  "playlist_description" varchar [not null]
+  "pl_title" varchar [not null]
+  "pl_description" varchar [not null]
+  “pl_title” varchar [not null]
+  “pl_mood” varchar [not null]
+  “pl_similarity” varchar [not null]
+  “pl_genre” varchar [not null]
+  “pl_era” varchar [not null]
   "created_at" timestamp [not null]
   "updated_at" timestamp [not null]
 }
