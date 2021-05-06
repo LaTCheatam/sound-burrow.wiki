@@ -61,3 +61,4 @@ Table "music_webs" {
 // Ref:"music"."id" < "music_webs"."music_id"
 
 
+!https://github.com/LaTCheatam/sound-burrow/blob/main/images/Sound%20Burrow%20(3).png(Sound Burrow Database Schema)!
